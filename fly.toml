@@ -1,0 +1,10 @@
+# fly.toml app configuration for DiscordBot
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PYTHONUNBUFFERED = "1"
+
+# Al no definir [http_service], Fly.io ejecuta la máquina como un proceso
+# continuo en segundo plano (worker) 24/7 sin apagarla por falta de tráfico web.
