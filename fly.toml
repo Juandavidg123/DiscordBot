@@ -1,10 +1,26 @@
-# fly.toml app configuration for DiscordBot
+# fly.toml app configuration file generated for panalandbot on 2026-11-28T23:34:32Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'panalandbot'
+primary_region = 'iad'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [env]
-  PYTHONUNBUFFERED = "1"
+  PYTHONUNBUFFERED = '1'
 
-# Al no definir [http_service], Fly.io ejecuta la máquina como un proceso
-# continuo en segundo plano (worker) 24/7 sin apagarla por falta de tráfico web.
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+[[vm]]
+  memory = '256mb'
+  cpu_kind = 'shared'
+  cpus = 1
