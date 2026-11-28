@@ -12,7 +12,7 @@ class Config:
     COMMAND_PREFIX = "pana"
 
     WEBSERVER_HOST = "0.0.0.0"
-    WEBSERVER_PORT = 8000
+    WEBSERVER_PORT = int(os.getenv("PORT", "8080"))
 
     COOKIES_FILE = os.getenv("COOKIES_FILE", "cookiesYT.txt")
 

@@ -1,10 +1,23 @@
 # fly.toml app configuration for DiscordBot
 
+app = "panalandbot"
+primary_region = "mia"
+
 [build]
   dockerfile = "Dockerfile"
 
 [env]
+  PORT = "8080"
   PYTHONUNBUFFERED = "1"
 
-# Al no definir [http_service], Fly.io ejecuta la máquina como un proceso
-# continuo en segundo plano (worker) 24/7 sin apagarla por falta de tráfico web.
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
