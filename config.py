@@ -34,3 +34,8 @@ class Config:
 
     MAX_MESSAGE_LENGTH = 2000
     MAX_PING_COUNT = 10
+    CREATOR_ID = (
+        int(os.getenv("CREATOR_ID"))
+        if os.getenv("CREATOR_ID") and os.getenv("CREATOR_ID").isdigit()
+        else None
+    )

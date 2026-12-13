@@ -51,8 +51,31 @@ async def setup(bot):
             logger.error(f"Error in Avatar command: {e}", exc_info=True)
             await ctx.send(f"❌ Error: {str(e)}")
 
+    creator_id_cache = None
+
+    async def get_creator_mention(ctx):
+        nonlocal creator_id_cache
+        if Config.CREATOR_ID:
+            return f"<@{Config.CREATOR_ID}>"
+        if creator_id_cache is None:
+            try:
+                app_info = await bot.application_info()
+                owner = app_info.team.owner if app_info.team else app_info.owner
+                if owner:
+                    creator_id_cache = owner.id
+            except Exception as e:
+                logger.warning(f"No se pudo obtener el creador del bot: {e}")
+        if creator_id_cache:
+            return f"<@{creator_id_cache}>"
+        if ctx.guild:
+            member = discord.utils.find(lambda m: m.name.lower() == "jdg124", ctx.guild.members)
+            if member:
+                return member.mention
+        return "@jdg124"
+
     @bot.command()
     async def Help(ctx):
+        creator_mention = await get_creator_mention(ctx)
         embed = discord.Embed(
             title="📋 Comandos Disponibles",
             description="Lista de comandos del bot Pana",
@@ -88,4 +111,4 @@ async def setup(bot):
             value="`panaTwitch [canal]` - Consulta el estado del stream en Twitch",
             inline=False
         )
-        await ctx.send(embed=embed)
+        await ctx.send(content=f"🤖 Bot creado por {creator_mention}", embed=embed)
